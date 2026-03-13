@@ -1,0 +1,78 @@
+<mxfile type="device" default_style="0" version="21.0.0">
+  <diagram id="amazon-er" name="ER Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="users" value="&lt;b&gt;Users&lt;/b&gt;&lt;hr&gt;PK user_id&lt;br&gt;first_name&lt;br&gt;last_name&lt;br&gt;email (UNIQUE)&lt;br&gt;password_hash&lt;br&gt;phone_number&lt;br&gt;created_at" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="orders" value="&lt;b&gt;Orders&lt;/b&gt;&lt;hr&gt;PK order_id&lt;br&gt;FK user_id&lt;br&gt;order_date&lt;br&gt;total_amount&lt;br&gt;shipping_address&lt;br&gt;status" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="100" y="350" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="payments" value="&lt;b&gt;Payments&lt;/b&gt;&lt;hr&gt;PK payment_id&lt;br&gt;FK order_id (UNIQUE)&lt;br&gt;payment_method&lt;br&gt;payment_date&lt;br&gt;payment_status&lt;br&gt;amount" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="100" y="600" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="orderitems" value="&lt;b&gt;OrderItems&lt;/b&gt;&lt;hr&gt;PK order_item_id&lt;br&gt;FK order_id&lt;br&gt;FK product_id&lt;br&gt;quantity&lt;br&gt;price_at_time" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="380" y="350" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="products" value="&lt;b&gt;Products&lt;/b&gt;&lt;hr&gt;PK product_id&lt;br&gt;FK seller_id&lt;br&gt;FK category_id&lt;br&gt;name&lt;br&gt;description&lt;br&gt;price&lt;br&gt;stock_quantity&lt;br&gt;created_at" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="660" y="350" width="180" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="categories" value="&lt;b&gt;Categories&lt;/b&gt;&lt;hr&gt;PK category_id&lt;br&gt;category_name&lt;br&gt;description" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="940" y="350" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reviews" value="&lt;b&gt;Reviews&lt;/b&gt;&lt;hr&gt;PK review_id&lt;br&gt;FK product_id&lt;br&gt;FK user_id&lt;br&gt;rating&lt;br&gt;review_text&lt;br&gt;created_at" style="shape=rect;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=5;spacingRight=5;fillColor=#e6d0de;strokeColor=#996185;" vertex="1" parent="1">
+          <mxGeometry x="660" y="100" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="users" target="orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERmandOne;strokeWidth=2;" edge="1" parent="1" source="orders" target="payments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="orders" target="orderitems">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="products" target="orderitems">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="categories" target="products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="users" target="reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="products" target="reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Use waypoints to avoid crossing -->
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeWidth=2;" edge="1" parent="1" source="users" target="products">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="190" y="320" />
+              <mxPoint x="750" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
